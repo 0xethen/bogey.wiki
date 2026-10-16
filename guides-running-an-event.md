@@ -119,8 +119,12 @@ participants enter it on their Agenda page from 30 minutes before the session
 until 30 minutes after it. The **Attendance** section shows who missed what and
 exports a CSV.
 
-**Session types** (Talk, Workshop, Meal and so on) each have a color and an
-icon. Rename them, add your own, or change how they look.
+**Session types**, first on the page, group sessions that share a format, like
+Talk or Workshop. Each has a color and an icon on the agenda, and optional
+**levels** (Beginner, Advanced) that its sessions can pick from. One-offs like
+check-in, lunch or the opening don't need a type: leave them on **No type**.
+Only sessions of a defined type show a badge, and a type used by just one
+session says so.
 
 ### Windows
 
@@ -445,6 +449,10 @@ while judging is blind.
   can read and reply. **Share with everyone** turns a participant's conversation with organizers
   into a public answer when it helps other teams too.
 
+  If someone abuses it, **Block...** in a conversation's header stops that person, or their whole team,
+  from starting or replying to conversations; they still read announcements and see why. Lift it under
+  **Manage → Messages → Blocked**.
+
 ## Certificates
 
 **Manage → Certificates** turns certificates on for the event and sets the wording for each kind: participation (for
@@ -488,7 +496,8 @@ for emails without one), teams, submissions, scores, awards, results and check-i
 **Manage → Danger zone** has the clean-ups that can't be undone. Each opens a dialog that says how many people or projects
 it touches and asks for the event's web address before it runs, and each is kept in the audit log.
 
-- **Prune participants**: remove the ones who never checked in, aren't on a team, or have no submitted project. Their
+- **Prune participants**: pick any mix of conditions (never checked in, not on a team, no submitted project), divisions and
+  sessions; it removes participants who match every kind you pick (any of several divisions or sessions). Their
   registrations stay, so you can add someone back from People.
 - **Decline everyone waiting**: decline every pending and waitlisted registration; each person is told.
 - **Reset judging**: delete every score, judge's note, assignment and flag, and send advanced entries back to round 1, for
