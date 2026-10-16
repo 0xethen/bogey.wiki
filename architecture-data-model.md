@@ -137,7 +137,6 @@ there is".
 | `slug`                           | `citext`, unique per org                          |
 | `name`, `short_name`             |                                                   |
 | `kind`                           | `event_kind`: `hackathon`, `contest`, `custom`    |
-| `description_md`                 |                                                   |
 | `timezone`                       | an IANA name, checked against `pg_timezone_names` |
 | `starts_at`, `ends_at`           |                                                   |
 | `location`, `website_url`        |                                                   |
@@ -333,10 +332,11 @@ teams of more than one). Read through RPCs that check that and the caller; nobod
   `deleted_at?`. Posted through `post_announcement`, which writes the audience
   rows in the same transaction and audits it.
 - **`announcement_audiences`**: who a post with `everyone = false` goes to. Each
-  row is one `role`, `division_id` or `team_id`. A participant matches through
-  their role, their team, their own division or their team's division.
-  Organizers always see every post. Only they can read these rows. Deleting a
-  targeted team or division leaves the post with fewer readers, never more.
+  row is one `role`, `division_id`, `team_id` or `session_id`. A participant matches through
+  their role, their team, their own division or their team's division; a session matches the
+  people signed up for it and its hosts. Organizers always see every post. Only they can read
+  these rows. Deleting a targeted team, division or session leaves the post with fewer readers,
+  never more.
 - **`announcement_reads`**: `(announcement_id, user_id)`, `read_at`.
 - **`clarifications`** (conversations; "Messages" in the app):
   - Columns: `event_id`, `team_id?`, `asked_by`, `topic`
@@ -426,6 +426,23 @@ ones.
   `max_score` (`0 <= min_score < max_score <= 100`), `weight`, `sort`. Scores
   must fall in the range. Ranking maps the range to 0..1, clamped, so scores
   given before a range change still count sensibly.
+  `rubric_id?` puts it in one rubric; without one it counts for every project.
+- **`rubrics`**: `event_id`, `name`, `description_md`, `sort`. Saved with the criteria by
+  `save_criteria(event, items, rubrics)`; removing one removes its criteria and their scores.
+- **`submission_rubrics`**: `submission_id` (one per project), `rubric_id`, `set_by`. Written only
+  by `set_submission_rubric`: organizers, judges who may score it while its round is open
+  (`judging.judgeRubric`), or its team while it can edit the submission (`judging.teamRubric`).
+  Ranking, `team_scores` and the gap check count only shared criteria and the picked rubric's.
+- **`judging_flags`**: `submission_id`, `round_id`, `raised_by?`, `reason`, `gap?`, `resolved_at?`,
+  `resolved_by?`, `resolution`. At most one open flag per project. Raised by `flag_submission`, or
+  by a trigger on `scores` (no `raised_by`, `gap` set) once when two judges' complete totals differ
+  by more than `judging.flagGap`; closed by `resolve_flag`. `private.may_deliberate` decides who
+  sees flags and notes (`judging.deliberation`: the project's judges, every judge, or nobody, and
+  never a conflicted judge); while a flag is open, `private.in_deliberation` opens the project's
+  `scores` and `feedback` to them. `publish_results` refuses while flags are open unless
+  `judging.holdFlagged` is off.
+- **`deliberation_notes`**: `flag_id`, `author_id`, `body_md`. Written by `add_deliberation_note`
+  on an open flag.
 - **`judge_assignments`**: `event_id`, `judge_id` (composite foreign key to
   `event_members`), `submission_id`, `status` (`assigned`, `started` or
   `done`), `unique (judge_id, submission_id)`.

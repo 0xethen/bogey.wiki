@@ -64,15 +64,16 @@ drafts that only organizers can see.
 
 **Manage → Details**: name, address, dates, timezone, location and the
 **About** text on the event home (Markdown, with a preview; `||text||` hides
-text until someone clicks it, ⌘| in the editor). About is public: anyone who
-can see the event reads it, before they register. Put the theme, rooms, Wi-Fi
-and anything else you'd keep off a public page in **For participants**, right
-under it; only approved people see that, and applicants see that there's more
-once they're in. **Visibility** controls who can find it: draft (organizers
+text until someone clicks it, ⌘| in the editor). About is for members by
+default: approved participants and the event's people read it, and applicants
+see that there's more once they're in, so the theme, rooms and Wi-Fi can go
+there. To share it with anyone who can see the event, change it under
+**Before approval** below. For text everyone should see, add a **Text** block
+to the homepage. **Visibility** controls who can find it: draft (organizers
 only), unlisted (anyone signed in who has the link) or public.
 
 **Manage → Security → Before approval** decides what applicants, the waitlist
-and anyone else with the link see besides About: the agenda (members only by
+and anyone else with the link see: About and the agenda (members only by
 default) and tracks and prizes (shown by default). The database enforces it,
 not just the page.
 
@@ -300,7 +301,10 @@ disqualify or reinstate, delete, and act on deletion requests.
 **Manage → Judging**:
 
 1. Add **criteria**, each with a score range (0 to 10 by default) and a
-   weight. **Duplicate** copies one as a starting point.
+   weight. **Duplicate** copies one as a starting point. For an event with
+   several themes, **Add a rubric** per theme ("Health", "Climate") and set
+   each theme's criteria to count in it; criteria left on **Every rubric**
+   count for every project. See [Rubrics](#rubrics).
 2. Turn on **blind judging** if judges shouldn't see team names. Teams are
    asked to keep names out of their answers. For questions that need names,
    like who built what, turn on **May name people** on that submission item:
@@ -337,6 +341,36 @@ Judges score from their own queue while the Judging window is open.
 - **How judges score** lists each judge's average and spread and flags the ones far from the
   rest or who give everything the same mark.
 - **Fewest judges per entry**: the results preview warns about entries with fewer before you publish.
+
+### Rubrics
+
+A project is scored on the shared criteria plus its rubric's own. There's one rubric per project,
+shared by all its judges and its team, so every project is ranked on what fits it and the totals
+stay out of 100.
+
+- **Judges pick the rubric** (on by default): a judge picks or changes it at the top of the score
+  sheet. Scores already given for another rubric's criteria are kept but don't count.
+- **Teams pick their rubric** (off by default): teams choose on their submission while they can
+  still edit it, and judges can still change it unless you turn that off. **What teams see**
+  shows them rubric names only, or each rubric's criteria too.
+- A project with no rubric picked is ranked on the shared criteria alone. The results preview
+  names each project's rubric.
+
+Themes aren't a separate setting: a rubric is the theme.
+
+### Deliberation
+
+A judge can **Flag** a project they want to discuss (a suspected rules issue, a score they
+disagree about). While it's flagged, the judges deliberating see each other's scores and notes on
+it, post to a discussion on the project's page, change their own scores, and then **Resolve** it
+with an optional outcome. Flagged projects are listed at the top of the judges' queue and under
+**Manage → Judging → Deliberation**, which keeps the resolved ones too.
+
+- **Who deliberates**: the project's judges (assigned to it or who scored it, the default), every
+  judge, or nobody (no flags). Organizers always can, and a judge with a conflict never does.
+- **Flag on disagreement**: flags a project on its own, once, when two judges' totals for it are
+  more than this many points apart out of 100. 0 (the default) turns it off.
+- **Hold results while flagged** (on by default): publishing waits until every flag is resolved.
 
 ### Expo tables
 
@@ -385,8 +419,9 @@ while judging is blind.
 
 ## 8. Talking to participants
 
-- **Announcements** go to everyone, or to any mix of roles, divisions and
-  teams, now or at a scheduled time, and show up live, as a feed like a chat
+- **Announcements** go to everyone, or to any mix of roles, divisions,
+  teams and sessions (the people signed up for or placed in a choose-one session,
+  and its hosts; a workshop, not lunch), now or at a scheduled time, and show up live, as a feed like a chat
   channel. The announcements channel in Messages has its own box at the bottom
   (a title, the message, files and a tone) that posts to everyone right away;
   **New announcement...** (on the event home, the announcements page, Manage
@@ -447,6 +482,22 @@ table and the uploaded files. From a checkout or the image, `bogey event export 
 folder, and `bogey event import <folder>` makes a new draft event from it, in this instance or another, with new ids and dates
 moved by `--starts-at` or `--shift-days`. Without `--people` only the setup comes back; with it, members (accounts are created
 for emails without one), teams, submissions, scores, awards, results and check-ins too.
+
+## Danger zone
+
+**Manage → Danger zone** has the clean-ups that can't be undone. Each opens a dialog that says how many people or projects
+it touches and asks for the event's web address before it runs, and each is kept in the audit log.
+
+- **Prune participants**: remove the ones who never checked in, aren't on a team, or have no submitted project. Their
+  registrations stay, so you can add someone back from People.
+- **Decline everyone waiting**: decline every pending and waitlisted registration; each person is told.
+- **Reset judging**: delete every score, judge's note, assignment and flag, and send advanced entries back to round 1, for
+  example after judges practised. Projects, criteria and published results stay.
+- **Remove all participants**: start over after a dry run. Every participant, their registrations, teams, submissions and
+  files go; the setup, staff, judges and organizers stay.
+- **Delete event** (organization owners and admins): the whole event, after offering to download an archive first.
+
+To hide an event instead, set it back to a draft under **Manage → Security**.
 
 ## Webhooks and feeds
 

@@ -160,7 +160,7 @@ Set at: org, event.
 
 | Key | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `layout` | group | `{"main":[{"id":"next-steps","type":"next-steps"},{"id":"agenda","type":"agenda"}],"aside":[{"id":"announcements","type":"announcements"},{"id":"facts","type":"facts"},{"id":"prizes","type":"prizes"},{"id":"about","type":"about"},{"id":"briefing","type":"briefing"}]}` | The blocks on the event home, in two columns |
+| `layout` | group | `{"main":[{"id":"next-steps","type":"next-steps"},{"id":"agenda","type":"agenda"}],"aside":[{"id":"announcements","type":"announcements"},{"id":"facts","type":"facts"},{"id":"prizes","type":"prizes"},{"id":"about","type":"about"}]}` | The blocks on the event home, in two columns |
 
 ## Identity setup (`identity`)
 
@@ -239,16 +239,17 @@ Set at: instance, org, event.
 
 | Key | Type | Default | What it does |
 | --- | --- | --- | --- |
+| `about` | `public` · `members` | `members` | Whether people who aren't approved yet can read About |
 | `agenda` | `public` · `members` | `members` | Whether people who aren't approved yet can see the agenda |
 | `tracks` | `public` · `members` | `public` | Whether people who aren't approved yet can see tracks and prizes |
 
-## For participants (`briefing`)
+## About (`about`)
 
 Set at: event.
 
 | Key | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `body` | text | — | Shown under About on the event home, only to people who've been approved |
+| `body` | text | — | About the event, on its home; members only unless privacy.about shares it |
 
 ## Check-in (`checkin`)
 
@@ -285,6 +286,12 @@ Set at: instance, org, event.
 | `minJudges` | whole number (1 to 20) | `2` | Fewest judges an entry should have before results are published |
 | `shareWithTeams` | `none` · `feedback` · `scores` | `feedback` | What teams see from judges once results are published |
 | `showRankings` | `organizers` · `everyone` | `organizers` | Who sees the full ranking when results are published; awards are always public |
+| `judgeRubric` | on / off | `true` | Judges can pick or change a project's rubric |
+| `teamRubric` | on / off | `false` | Teams pick their own rubric on their submission |
+| `teamRubricShows` | `name` · `criteria` | `name` | What teams see of the rubrics they pick from |
+| `deliberation` | `off` · `assigned` · `all` | `assigned` | Who discusses a flagged project |
+| `flagGap` | whole number (0 to 100) | `0` | Flag a project when its judges' totals are further apart than this (0 is off) |
+| `holdFlagged` | on / off | `true` | Results can't be published while a project is flagged |
 
 ## Plugins (`plugins`)
 
