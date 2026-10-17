@@ -52,13 +52,14 @@ Only the operator sets `appUrl` for the instance, in [bogey.config.ts](configura
 
 Set at: instance.
 
-Only the operator sets `requireAdminMfa` for the instance, in [bogey.config.ts](configuration#keys-only-the-file-sets) or with the CLI; admins can't change it in the app.
+Only the operator sets `requireAdminMfa`, `deviceSignOut` for the instance, in [bogey.config.ts](configuration#keys-only-the-file-sets) or with the CLI; admins can't change it in the app.
 
 | Key | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `portfolios` | on / off | `false` | People can have a public page at /@handle with their projects and awards |
 | `deletionRequests` | on / off | `true` | Let people ask for their account to be deleted from Account settings |
 | `requireAdminMfa` | on / off | `true` | Instance admins need an authenticator app before they can use Instance pages |
+| `deviceSignOut` | on / off | `false` | People can sign out one of their other devices, or all of them, from Account |
 
 ## Sign-in methods (`signin`)
 
@@ -210,7 +211,7 @@ Set at: instance, org, event.
 | --- | --- | --- | --- |
 | `disband` | `none` · `captain` · `members` | `captain` | Who on a team can disband it while teams are open |
 | `switching` | on / off | `true` | Participants can leave their team to join or start another |
-| `leaveLimit` | whole number (0 to 20) | `2` | How many times one participant can leave a team; 0 means no limit |
+| `leaveLimit` | whole number (0 to 20) | `0` | How many times one participant can leave a team; 0 means no limit |
 | `creation` | `participants` · `organizers` | `participants` | Who can start a team |
 | `askOrganizer` | on / off | `true` | Participants who can't switch teams are pointed to message the organizers |
 | `board` | on / off | `true` | Participants find teams and teammates on the Team page |
