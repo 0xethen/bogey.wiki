@@ -37,3 +37,4 @@ changes, write a new ADR that supersedes the old one and link the two.
 | [0029](adr-0029-operator-keys)                  | The keys that set the instance's trust boundary belong to the operator                         |
 | [0030](adr-0030-about-for-members)              | One About, for members by default                                                              |
 | [0031](adr-0031-plugin-gates)                   | Plugins can close an event to a participant                                                    |
+| [0032](adr-0032-tags)                           | Tags label people, can grant permissions, and drive judging rules                              |
