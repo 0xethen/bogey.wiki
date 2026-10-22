@@ -273,12 +273,29 @@ Set at: instance, org, event.
 
 | Key | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `takers` | list | `["organizer","staff"]` | Roles that work the check-in desk and take attendance in sessions; organizers always can |
+| `takers` | list | `["organizer","staff"]` | Roles, or tags (tag:<id>), that work the check-in desk and take attendance in sessions; organizers always can |
 | `confirmName` | on / off | `true` | Show each person's name at the desk so staff can check it against ID |
 | `allowWalkIns` | on / off | `false` | Let staff register and check in people who aren't on the roster |
 | `badgeEmailHours` | whole number (0 to 336) | `24` | Email each person their check-in code this many hours before the event starts; 0 sends none |
 | `selfCheckIn` | on / off | — | Let people check themselves in with the venue code staff show on a screen |
 | `requiredToCompete` | on / off | `false` | Participants can't change teams, submit or vote until they've checked in |
+
+## Gallery (`gallery`)
+
+Set at: instance, org, event.
+
+| Key | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `layout` | `grid` · `lanes` | `grid` | How the gallery lays out projects: an even grid, or lanes that pack tightly |
+| `switchLayout` | on / off | `true` | Whether visitors can switch the layout for themselves |
+| `banners` | on / off | `true` | Show a banner image on each project's card |
+| `teamBanners` | on / off | `true` | Whether teams choose their own banner from their project's images |
+| `teamSizes` | on / off | `false` | Whether teams choose how large their card is |
+| `winners` | on / off | `true` | Mark award winners in the gallery once results are published |
+| `likes` | on / off | `false` | Let signed-in visitors like projects |
+| `comments` | on / off | `false` | Let signed-in visitors comment on projects |
+| `sort` | `newest` · `oldest` · `title` · `team` · `winners` · `liked` · `votes` · `discussed` · `random` | `newest` | How projects are ordered until a visitor picks another order |
+| `slideshow` | on / off | `true` | Offer the slideshow |
 
 ## Popular vote (`voting`)
 
@@ -310,6 +327,7 @@ Set at: instance, org, event.
 | `flagGap` | whole number (0 to 100) | `0` | Flag a project when its judges' totals are further apart than this (0 is off) |
 | `holdFlagged` | on / off | `true` | Results can't be published while a project is flagged |
 | `judgeExport` | `off` · `projects` · `results` | `off` | What judges can download in the projects spreadsheet |
+| `demoJudges` | on / off | — | Show teams which judges sit on the panel they present their demo to |
 | `assignment` | group | `{"perProject":1,"rules":[],"exclude":[]}` | How Assign judges picks: judges per project, rules asking for judges with a tag, and tags kept out |
 
 ## Tags (`tags`)
