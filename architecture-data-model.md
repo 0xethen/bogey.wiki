@@ -269,7 +269,10 @@ there is".
   - The composite foreign key `(event_id, user_id) → event_members` means
     only members can join.
   - A trigger enforces `team_size_max`, and also that the member's division
-    matches when the team has one.
+    matches when the team has one (organizers can move anyone; the member takes the team's division).
+  - The team's `division_id` is the source of truth: triggers copy it to every member's
+    `event_members.division_id`, a team without one takes its first joiner's, and a member on a team can't
+    hold another. People without a team keep their own. `set_teams_division` places teams in bulk.
 - **Solo events** (`team_size_max = 1`) get a team of one, created when the
   participant becomes an event member. Every competing table references
   `team_id`, so solo and team contests share one code path.
@@ -388,6 +391,9 @@ a writing contest can take a single essay.
   `window_key` (the window that opens and closes it; `submissions` by default,
   or `submit-<key>` for its own), `judged`, `sort`. New hackathons start with a
   **Project** form (tagline, description, code, demo, video).
+- **`submission_form_divisions`**: `form_id`, `division_id`. A form with no
+  rows is for everyone; otherwise only teams in those divisions start and
+  submit it (`private.form_reaches_team`). Deleting a division drops its rows.
 - **`submission_items`**: `form_id`, `key`, `label`, `help`, `kind`, `required`,
   `options jsonb?`, `config jsonb` (limits like `maxLength`, `accept`, `maxMb`,
   and `namesPeople` for items where teams may name themselves under blind
@@ -427,12 +433,19 @@ ones.
   must fall in the range. Ranking maps the range to 0..1, clamped, so scores
   given before a range change still count sensibly.
   `rubric_id?` puts it in one rubric; without one it counts for every project.
+  `guidance` is a list of `{min, max, body}` score bands shown to judges, whole numbers inside
+  the range (`private.guidance_ok`, at most 20).
 - **`rubrics`**: `event_id`, `name`, `description_md`, `sort`. Saved with the criteria by
   `save_criteria(event, items, rubrics)`; removing one removes its criteria and their scores.
 - **`submission_rubrics`**: `submission_id` (one per project), `rubric_id`, `set_by`. Written only
   by `set_submission_rubric`: organizers, judges who may score it while its round is open
   (`judging.judgeRubric`), or its team while it can edit the submission (`judging.teamRubric`).
-  Ranking, `team_scores` and the gap check count only shared criteria and the picked rubric's.
+  Ranking, `team_scores` and the gap check count only shared criteria and the project's rubric's
+  (`private.submission_rubric`: the pick, else its division's only rubric).
+- **`rubric_divisions`**: `rubric_id`, `division_id`. A rubric with divisions is offered only to
+  their projects (`set_submission_rubric` refuses others); one with none, to every project. Saved by
+  `save_criteria` (a rubric's `division_ids`) or `set_division_rubrics(event, items)`.
+  `project_rubric(submission)` returns a project's pick, its division fallback and what it may pick.
 - **`judging_flags`**: `submission_id`, `round_id`, `raised_by?`, `reason`, `gap?`, `resolved_at?`,
   `resolved_by?`, `resolution`. At most one open flag per project. Raised by `flag_submission`, or
   by a trigger on `scores` (no `raised_by`, `gap` set) once when two judges' complete totals differ
@@ -472,13 +485,15 @@ ones.
   `save_offline_scores`, kept in `ranking_inputs` under the provider `offline`.
   `assign_round_robin` and `pin_judge` only hand out online rounds.
 - **`judging_panels`** (`round_id`, `name`, `location`, `starts_at?`, `slot_minutes`,
-  `now_position?`), **`panel_judges`** (one panel a judge a round) and **`panel_slots`**
+  `now_position?`, `now_started_at?`), **`panel_judges`** (one panel a judge a round) and **`panel_slots`**
   (`panel_id`, `submission_id`, `position`; an entry presents once a round): a demo round's run of
   show. Slots run back to back from `starts_at`. `save_panels`, `schedule_demos` and `move_demo`
   (organizers) keep `judge_assignments` in line with the panels: every panel judge without a
   conflict gets the panel's entries, and leaves the ones they haven't scored when they move.
-  `set_panel_now` (the panel's judges, organizers) marks who's presenting; teams read their slot
-  with `my_demo_slots`.
+  `set_panel_now` (the panel's judges, organizers) marks who's presenting and restarts its timer;
+  `panel_presentation` (organizers, judges) gives the presentation screen each slot's team,
+  division, members and tracks (team and members hidden from judges while judging is blind);
+  teams read their slot with `my_demo_slots`.
 - **`judging_rounds`**: `event_id`, `form_id`, `ordinal`, `name`, `window_key?`. Round 1 is
   created with the form and holds every submitted entry. **`round_entries`**
   (`round_id`, `submission_id`) lists the entries advanced into later rounds, written by

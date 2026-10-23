@@ -95,7 +95,8 @@ shows under Templates on the Events page and in **Start from**.
 ## 3. Agenda
 
 **Manage → Agenda** holds everything with a time: the sessions people go to,
-and the event's **windows**.
+and the event's **windows**. It has four pages: Agenda (sessions), Session types,
+Windows (with reminders and what participants see) and Attendance.
 
 ### Sessions
 
@@ -237,7 +238,9 @@ filters by it. **Check in before competing** (on by default for in-person events
 participants from changing teams, submitting or voting until they have been checked in.
 
 **Manage → People** is the roster: registrations, members and roles in one
-list. Add people in bulk by pasting emails (with optional names, teams, roles
+table. Search it by name, email or team; filter it by check-in, roles and
+divisions; sort by any column; hide columns; and group the rows by team, role
+or division, each group opening and closing. Add people in bulk by pasting emails (with optional names, teams, roles
 and teammates' emails) or columns from a spreadsheet, with a header like
 `email, name, team, role, teammate2, teammate3`. Before anything is added, the
 page points out where the roster disagrees with itself: one team name used for
@@ -246,8 +249,16 @@ or someone listed on two teams (pick one, or skip them). The roster also shows
 when someone's email is in other events, so duplicates are visible rather than
 merged.
 
-**Manage → People → Teams**: rename, lock, move people between teams, or add
-people straight to a team.
+The import's **Guessing** setting (none, some, or as much as possible, the default) is
+per import. None uses only exact column and division, session and team names; some
+adds common headers and near matches; as much as possible also guesses from
+contents and shared words and merges similar team names.
+
+**Manage → Teams** lists the teams in a table you can search, sort and filter by division. Open a team to
+rename, lock or disband it and move people between teams. A team's division belongs to the team: set it in the
+**Division** column, or check several teams and use **Set division...**, and everyone on the team follows.
+People without a team keep their own division. Changing the division of someone on Manage → People who shares
+a team asks whether to move the whole team or only them (they leave the team).
 
 **Manage → Teams → What teams can do** sets the rules participants can't get
 around:
@@ -272,7 +283,7 @@ can do** → **Team board**). People without a team say what they're good at and
 looking; teams say what they need and invite people. The captain answers requests and the invited person
 answers invitations, and both hear about it in the bell (and by email unless they turn it off).
 
-Before the event starts, **Manage → Teams → Match teams...** places everyone still without a team. Pick the
+Before the event starts, **Manage → Teams → Match teams...** opens a dialog that places everyone still without a team. Pick the
 team size to aim for and **Propose teams**: it fills teams that have room first, then makes new ones per
 division, spreading skills and keeping time zones close, and lists anyone it can't place. Nothing changes
 until **Apply...**, which makes the teams and moves people in one audited step. It uses what people wrote on
@@ -290,7 +301,10 @@ enter** caps how many. The prizes show on the event home (add the **Prizes** blo
 **Manage → Submission forms** defines what teams hand in. An event can have
 several forms (a proposal, then a final project), each with its own window
 and items: short and long text, Markdown, links, videos, Drive links, files,
-choices, checkboxes and numbers. On the same page:
+choices, checkboxes and numbers. **New form** opens its own page. **Who submits
+this** sends a form to every team (leave it empty) or only to teams in chosen
+divisions; other teams don't see it. A team that moves out of a form's divisions
+keeps a draft it already started but can't submit it. On the same page:
 
 - **Submit complete drafts at close** submits drafts that have every required
   item.
@@ -305,13 +319,18 @@ disqualify or reinstate, delete, and act on deletion requests.
 
 ## 7. Judging
 
-**Manage → Judging**:
+**Manage → Judging → Criteria** holds what judges score; **Manage → Judging**
+holds the rest:
 
 1. Add **criteria**, each with a score range (0 to 10 by default) and a
-   weight. **Duplicate** copies one as a starting point. For an event with
-   several themes, **Add a rubric** per theme ("Health", "Climate") and set
-   each theme's criteria to count in it; criteria left on **Every rubric**
-   count for every project. See [Rubrics](#rubrics).
+   weight. **Duplicate** copies one as a starting point. Under **Guidance by
+   score**, say what each band of scores looks like ("7-10: works end to end");
+   **Split into 3** (or 4, 5) starts the bands evenly. Judges see the band their
+   score falls in beside the criterion. See [Guidance from a file](#guidance-from-a-file)
+   to load a rubric spreadsheet you already have. For an event with several themes,
+   **Add a rubric** per theme ("Health", "Climate") and set each theme's criteria
+   to count in it; criteria left on **Every rubric** count for every project. See
+   [Rubrics](#rubrics).
 2. Turn on **blind judging** if judges shouldn't see team names. Teams are
    asked to keep names out of their answers. For questions that need names,
    like who built what, turn on **May name people** on that submission item:
@@ -334,7 +353,14 @@ shows one award per press of space, enter or the right arrow, full screen, with
 the sponsor's logo. Organizers can rehearse with their draft awards before
 publishing. A public event's gallery has a **Slideshow** of its projects too.
 
-Judges score from their own queue while the Judging window is open.
+Judges score from their own queue while the Judging window is open. A project opens side by
+side: the project (team, division, table or demo slot, round, submitted time, links, and every
+form its team submitted, each collapsible) and the scoring panel, with a handle to resize them.
+Scores save as the judge goes; **Save and mark done** (or Mod+Enter) moves to the next unfinished
+project, and J and K step through the queue. Once the queue is done, the judge sees what's next:
+flagged projects to discuss (when deliberation is on and they're part of it), and other projects
+to browse when **Judges can browse other projects** is on in Manage → Judging (off by default;
+judges without assignments always see every project).
 
 ### Fairness
 
@@ -349,19 +375,40 @@ Judges score from their own queue while the Judging window is open.
   rest or who give everything the same mark.
 - **Fewest judges per entry**: the results preview warns about entries with fewer before you publish.
 
+### Guidance from a file
+
+**Manage → Judging → Criteria → Import from a file** reads a CSV or Excel sheet in either shape:
+
+| Criterion | Weight | Weak (1-3)      | Fair (4-6)  | Strong (7-10)    |
+| --------- | ------ | --------------- | ----------- | ---------------- |
+| Impact    | 2      | Nobody needs it | Some people | Everyone         |
+| Build     |        | Slides only     |             | Works end to end |
+
+or a row per band, with **Criterion**, **From**, **To** and **Guidance** columns (or one
+**Range** column holding "7-10"). A band's name in its header ("Strong") starts its guidance.
+Criteria with the same name as one in the file take its guidance (and its weight or
+description, when the file has them), widening their range if a band needs it; the rest are
+added. Nothing is saved until you press **Save**, so review the list first. **Download as CSV**
+gives the current criteria in the row-per-band shape, to edit and import back.
+
 ### Rubrics
 
 A project is scored on the shared criteria plus its rubric's own. There's one rubric per project,
 shared by all its judges and its team, so every project is ranked on what fits it and the totals
 stay out of 100.
 
+Give a rubric **Divisions** (on Manage → Judging → Criteria, or a division's **Rubrics** on
+Manage → Divisions; both edit the same thing) to use it for those divisions' projects. A
+division with one rubric judges its projects on it without anyone picking; with several, its
+projects pick among them. A rubric with no divisions can be picked by any project.
+
 - **Judges pick the rubric** (on by default): a judge picks or changes it at the top of the score
   sheet. Scores already given for another rubric's criteria are kept but don't count.
 - **Teams pick their rubric** (off by default): teams choose on their submission while they can
   still edit it, and judges can still change it unless you turn that off. **What teams see**
   shows them rubric names only, or each rubric's criteria too.
-- A project with no rubric picked is ranked on the shared criteria alone. The results preview
-  names each project's rubric.
+- A project with no rubric picked, and no single rubric from its division, is ranked on the shared
+  criteria alone. The results preview names each project's rubric.
 
 Themes aren't a separate setting: a rubric is the theme.
 
@@ -388,6 +435,15 @@ their queue, which is in table order; **Next** takes them to the next team, and 
 sets one aside (it stays at the end, and **Restore** brings it back). If the connection drops
 while a judge saves scores, the scores wait on their device ("N scores waiting to send") and go
 out when it's back.
+
+### Live demo screen
+
+For a demo round, **Present** on a panel (Manage → Demos, or the judge's queue) opens a
+full-screen view for the room: the team presenting with its division, members, prize tracks and
+table, a timer for its slot that turns to a warning near the end and counts overtime, and who's up
+next. The panel's judges and organizers move it along with **Next team** (or the arrow keys);
+**Restart the timer** starts the current slot over. Every screen showing the panel follows along.
+The settings button picks what shows, and each device remembers its own choice.
 
 ### What teams see from judges
 
@@ -431,7 +487,8 @@ cards, winner markers once results are published, likes and comments for
 signed-in visitors (both off by default), the default sort, and the slideshow.
 Teams pick their card's banner from their project's images, and its size if you
 allow that, under **Gallery card** on their Submission page. The slideshow
-doesn't loop unless the viewer turns that on in its settings.
+doesn't loop unless the viewer turns that on in its settings, which also choose what each slide
+shows (division and prize tracks among them) and whether a seconds-left timer runs while playing.
 
 ## 8. Talking to participants
 
