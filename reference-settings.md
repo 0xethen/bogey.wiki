@@ -86,6 +86,7 @@ Set at: org, event.
 | Key | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `allowedNetworks` | list | `[]` | Participants can only take part in the event from these networks; empty allows any |
+| `networkAreas` | list | — | Where the networks apply: sessions, teams, messages, submissions or voting; empty is everywhere |
 | `onlyUsers` | list | `[]` | Limit only these people to the networks; with no teams or divisions, everyone |
 | `onlyTeams` | list | `[]` | Limit only the members of these teams to the networks |
 | `onlyDivisions` | list | `[]` | Limit only the members of these divisions to the networks |
@@ -201,11 +202,12 @@ Set at: instance, org, event.
 
 ## Certificates (`certificates`)
 
-Set at: org, event.
+Set at: event.
 
 | Key | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `enabled` | on / off | `false` | People can claim certificates for this event: taking part, awards, judging and helping |
+| `kinds` | list | — | Which certificates the event gives; every kind when it isn't set |
 
 ## Announcements (`announcements`)
 
@@ -287,8 +289,8 @@ Set at: instance, org, event.
 
 | Key | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `layout` | `grid` · `lanes` | `grid` | How the gallery lays out projects: an even grid, or lanes that pack tightly |
-| `switchLayout` | on / off | `true` | Whether visitors can switch the layout for themselves |
+| `layout` | `grid` · `lanes` | — | How the gallery lays out projects: an even grid, or lanes that pack tightly |
+| `switchLayout` | on / off | — | Whether visitors can switch the layout for themselves |
 | `banners` | on / off | `true` | Show a banner image on each project's card |
 | `teamBanners` | on / off | `true` | Whether teams choose their own banner from their project's images |
 | `teamSizes` | on / off | `false` | Whether teams choose how large their card is |

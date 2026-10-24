@@ -87,8 +87,6 @@ A new audit action fails type checking in `packages/db/src/audit.ts` until it ha
 
 ## Everyday commands
 
-## Everyday commands
-
 ```sh
 vp install        # after pulling
 vpr dev           # app on :3000, plus `bogey watch`
@@ -103,6 +101,16 @@ session and event access, installed plugins, loaded settings, realtime
 channels, what the save bar holds, registered shortcuts and the screen's
 queries.
 
+### Inspecting the UI with Mesurer
+
+`<Mesurer />` ([mesurer](https://mesurer.dev)) is mounted in the root route
+in development only (`import.meta.env.DEV`); production builds leave it out.
+Press `I` for Inspect (click an element to see its bounds and spacing), `G`
+for guides, `R` for pixel rulers, `C` to screenshot a region, `M` for
+comments you can pin to elements, and `Cmd/Ctrl + K` to copy comments for an
+agent. `Esc` closes a panel; press it again to minimize Mesurer. Shortcuts
+are listed in its README.
+
 ## Conventions
 
 - **Type-safe throughout.** No `any` and no casts to paper over types; use the
@@ -110,7 +118,8 @@ queries.
 - **Comments are short and plain.** A few words saying what or why, like
   `// loops through KV`. Rationale that needs a paragraph goes in the docs.
 - **UI primitives live in `@bogey/ui`.** Apps compose them. Reuse a pattern
-  before inventing one.
+  before inventing one. [UI conventions](architecture-ui-conventions) says
+  which row, button variant, picker and color to use.
 - **Forms use the form kit** (`@bogey/ui/lib/form`): Zod schemas for what the
   browser can check, server results for the rest. Submit buttons are never
   disabled for field errors, only while pending. Required fields show `*`.

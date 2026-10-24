@@ -44,6 +44,7 @@
 - [Security model](architecture-security-model)
 - [Plugin system](architecture-plugin-system)
 - [Tables](architecture-tables)
+- [UI conventions](architecture-ui-conventions)
 - [How Bogey compares](architecture-comparison)
 - [CLI plan](architecture-cli)
 - [Decisions](adr)

@@ -323,7 +323,8 @@ routes: [
   `href(path, { slug })` gives the URL as a string. `SettingsLink` goes to Manage → Plugins and shows
   only to people who can manage the event.
 - `{ path: "/problem", splat: true }` also serves `/problem/<anything>`, and the page gets the rest as
-  `splat`. Pass it to links as `<Link to="/problem" splat="sum">`. Public pages always get the rest.
+  `splat`. Pass it to links as `<Link to="/problem" splat="sum">`; a splat with slashes (`splat="sum/tests"`) is a
+  deeper path, `/problem/sum/tests`, which is how a page gives its own tabs addresses. Public pages always get the rest.
 - A route can be `{ component, loader, title }`. The loader gets the page's context plus `queryClient`
   and runs before the page renders, so prefetch what the page needs there. `title(...)` names the page
   in the tab title and breadcrumbs when that depends on data; it runs after `loader`.
@@ -341,22 +342,22 @@ until one does. A panel gets `{ eventId, settings, session }` and renders only w
 
 ### Slots
 
-| Slot                | Where                                                    | Gets                                                                    |
-| ------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `organizerPanel`    | under the plugin's settings in Manage → Plugins          | `{ eventId, settings, session }`                                        |
-| `manageOverview`    | a section of Manage → Overview, while the plugin is on   | `{ eventId, settings, session }`                                        |
-| `wrapper`           | around the whole app, first key outermost                | `{ children }`                                                          |
-| `eventWrapper`      | around an event's pages, while the plugin is on          | `{ eventId, settings, session, children }`                              |
-| `conversationTopic` | above a conversation with the plugin's topic             | `{ eventId, settings, session, topic }`                                 |
-| `judgingPanel`      | the judge's sheet, for a round it ranks                  | `{ eventId, settings, session, method, formId, roundId, submissionId }` |
-| `sessionPanel`      | the page of a session of the plugin's kind               | `{ eventId, settings, session, sessionId, kind }`                       |
-| `eventListIcon`     | beside an event's name in Events, while the plugin is on | `{ eventId, settings }`; keep it to one small icon with a `title`       |
-| `preferencesPanel`  | a section on the Account page                            | `{ settings, session }` (settings are defaults)                         |
-| `accountMenu`       | items in the account menu (`DropdownMenu*`)              | `{ settings, session }` (settings are defaults)                         |
-| `menubar`           | an icon button left of the notifications bell            | `{ settings, session }` (settings are defaults)                         |
-| `pending`           | replaces the loading skeleton; first plugin wins         | nothing                                                                 |
-| `settingControls`   | in place of a setting's own input, keyed by its name     | `{ id, value, onChange }`; the value is stored as the setting's type    |
-| `authCaptcha`       | the sign-in forms, above the button; first plugin wins   | `{ settings, onToken }` (settings are the instance's)                   |
+| Slot                | Where                                                                                                 | Gets                                                                    |
+| ------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `organizerPanel`    | under the plugin's settings in Manage → Plugins                                                       | `{ eventId, settings, session }`                                        |
+| `manageOverview`    | a section of Manage → Overview, while the plugin is on                                                | `{ eventId, settings, session }`                                        |
+| `wrapper`           | around the whole app, first key outermost                                                             | `{ children }`                                                          |
+| `eventWrapper`      | around an event's pages, while the plugin is on                                                       | `{ eventId, settings, session, children }`                              |
+| `conversationTopic` | above a conversation with the plugin's topic                                                          | `{ eventId, settings, session, topic }`                                 |
+| `judgingPanel`      | the judge's sheet, for a round it ranks                                                               | `{ eventId, settings, session, method, formId, roundId, submissionId }` |
+| `sessionPanel`      | the page of a session of the plugin's kind                                                            | `{ eventId, settings, session, sessionId, kind }`                       |
+| `eventListIcon`     | beside an event's name in Events, while the plugin is on                                              | `{ eventId, settings }`; keep it to one small icon with a `title`       |
+| `preferencesPanel`  | a section on the Account page                                                                         | `{ settings, session }` (settings are defaults)                         |
+| `accountMenu`       | items in the account menu (`DropdownMenu*`)                                                           | `{ settings, session }` (settings are defaults)                         |
+| `menubar`           | an icon button left of the bell, or `{ kind: "menu", component }` for a menu left of the account menu | `{ settings, session }` (settings are defaults)                         |
+| `pending`           | replaces the loading skeleton; first plugin wins                                                      | nothing                                                                 |
+| `settingControls`   | in place of a setting's own input, keyed by its name                                                  | `{ id, value, onChange }`; the value is stored as the setting's type    |
+| `authCaptcha`       | the sign-in forms, above the button; first plugin wins                                                | `{ settings, onToken }` (settings are the instance's)                   |
 
 An `eventWrapper` can guard a page (lockdown covers it until its rules are met). If one throws, the
 page stays covered for everyone but organizers, who get it unwrapped with the error so they can reach
@@ -610,8 +611,10 @@ the plugin knows what to count. The instance's values live in the settings names
 
 ## Settings
 
-Types: `boolean`, `number` (`min`, `max`), `string` (`placeholder`,
-`multiline`) and `select` (`options`). `settings` in the context is always
+Types: `boolean`, `number` (`min`, `max`, `emptyLabel`), `string`
+(`placeholder`, `multiline`) and `select` (`options`). A number whose 0 means
+"no limit" or "off" sets `emptyLabel` ("No limit"): a saved 0 shows as an
+empty field reading it, and leaving the field empty saves 0. `settings` in the context is always
 complete: stored values that don't fit their type fall back to the default.
 
 `showWhen` shows a setting only while another one of the plugin's settings (declared
@@ -684,6 +687,28 @@ plugin's Manage routes, since both would open at `/events/<slug>/manage/x/<key>/
 A setting belongs to one section at most; the rest stay in the plugin's row, which links to its sections. Sections
 show only while the plugin is on for the event, carry its name, and are found by Manage's search. Organization and
 instance pages still show every setting in the plugin's row. `definePlugin` checks the pages and setting names.
+
+### Presets
+
+`settingsPresets` offers named sets of values above a settings page's sections ("Start from a style"). Picking one
+lists exactly what it changes, from the current value to the new one, and **Apply** saves them all at once. The settings
+stay ordinary settings, so they can be changed afterwards; a preset whose values all match shows as current.
+
+```ts
+settingsPresets: [
+  {
+    key: "icpc",
+    label: "ICPC style",
+    description: "Teams of three, pass/fail problems, 20 minutes a wrong try.",
+    page: "contest",
+    teamSize: [1, 3],
+    values: { scoring: "icpc", penaltyMinutes: 20 },
+  },
+],
+```
+
+`page` is named as a section's is. `values` must fit the plugin's settings, and `teamSize` (smallest first, as an event
+type's) also sets the event's team size, which is otherwise on Details. Presets show at the event level only.
 
 ## Notifications and email
 

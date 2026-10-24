@@ -249,10 +249,7 @@ or someone listed on two teams (pick one, or skip them). The roster also shows
 when someone's email is in other events, so duplicates are visible rather than
 merged.
 
-The import's **Guessing** setting (none, some, or as much as possible, the default) is
-per import. None uses only exact column and division, session and team names; some
-adds common headers and near matches; as much as possible also guesses from
-contents and shared words and merges similar team names.
+Pick **Autocorrect values** (none, some, or as much as possible, the default) before you paste or drop a roster. It applies to every row of that import and can't change partway: once rows are in it shows as a summary, and **Start over...** clears the import so you can pick again. Your last pick is remembered as the default for the next import in that browser. None uses only exact column and division, session and team names; some adds common headers and near matches; as much as possible also guesses from contents and shared words and merges similar team names.
 
 **Manage → Teams** lists the teams in a table you can search, sort and filter by division. Open a team to
 rename, lock or disband it and move people between teams. A team's division belongs to the team: set it in the
@@ -357,7 +354,8 @@ Judges score from their own queue while the Judging window is open. A project op
 side: the project (team, division, table or demo slot, round, submitted time, links, and every
 form its team submitted, each collapsible) and the scoring panel, with a handle to resize them.
 Scores save as the judge goes; **Save and mark done** (or Mod+Enter) moves to the next unfinished
-project, and J and K step through the queue. Once the queue is done, the judge sees what's next:
+project, and K (next) and J (previous) step through the queue. **Flag...** offers flagging the
+project for deliberation or declaring a conflict. Once the queue is done, the judge sees what's next:
 flagged projects to discuss (when deliberation is on and they're part of it), and other projects
 to browse when **Judges can browse other projects** is on in Manage → Judging (off by default;
 judges without assignments always see every project).
@@ -482,9 +480,10 @@ Disqualified projects never appear, and judges still don't see team names
 while judging is blind.
 
 Manage → Submissions → **Public gallery** sets how it looks and what visitors
-can do: a grid or lanes layout (and whether visitors can switch), banners on
+can do: banners on
 cards, winner markers once results are published, likes and comments for
 signed-in visitors (both off by default), the default sort, and the slideshow.
+Visitors choose a grid or list view for themselves with the toggle above the projects.
 Teams pick their card's banner from their project's images, and its size if you
 allow that, under **Gallery card** on their Submission page. The slideshow
 doesn't loop unless the viewer turns that on in its settings, which also choose what each slide
@@ -524,10 +523,32 @@ shows (division and prize tracks among them) and whether a seconds-left timer ru
 
 ## Certificates
 
-**Manage → Certificates** turns certificates on for the event and sets the wording for each kind: participation (for
-people who checked in or submitted), award (for each award a team won, once results are published), judge and volunteer
-(staff). The wording is Markdown with `{{name}}`, `{{event}}`, `{{award}}`, `{{date}}` and `{{org}}`; a background picture
-and landscape or portrait are chosen per kind. People can claim theirs at `/events/<event>/certificates`, or **Issue all...**
+Certificates are off until you turn them on. **Manage → Certificates → Turn on certificates...** asks which kinds the
+event gives: participation (for people who checked in or submitted), award (for each award a team won, once results are
+published), judge and volunteer (staff). Then it lists each one with **Set up**, **Keep the standard design** and
+**Import slides...**; **Set up later** leaves the rest under **Set up certificates** on that page and in **Needs you** on
+the Manage overview until each has a design of its own (or the organization's). **Change which...** changes the kinds
+later, and the switch turns certificates off again. **Edit design** opens an A4 page, landscape or portrait, where you add text boxes, pictures (logos, signatures),
+a background and the verification QR code, then drag, resize and snap them to the page's edges, its middle and each other
+(arrow keys nudge, Alt with arrows resizes). Text boxes take `{{name}}`, `{{event}}`, `{{award}}`, `{{date}}`, `{{org}}`,
+`{{code}}` and `{{link}}`, and **bold** and _italic_. A preview with a sample recipient sits beside the page; type a long name
+there to see that it fits. Changes join the save bar, and printing draws from the same layout as the preview.
+
+### Importing slides
+
+To design a certificate somewhere else, make the page there (A4 is 297 × 210 mm landscape) and leave space for the
+name. **Background...** in the editor takes a PNG, JPG or SVG as it is, or a `.pdf` or `.pptx` to pick a slide from;
+**Import slides...** on the Certificates page reads one deck and gives a slide to each kind at once. The slide becomes
+the page's background (**Fit** under Page crops, shows all of it or stretches it), the page turns to match its shape,
+and the text, QR code and other layers stay on top. Decks are read in your browser and only the picked slides are
+uploaded, as pictures. Slides from a `.pptx` are redrawn and fonts can differ a little; for an exact copy, export the
+deck as a PDF and import that. A deck can be up to 50 MB, and the first 60 slides are read.
+
+Organization → Settings → Certificates holds designs every event uses until it has its own. On an event, **Customize for
+this event** copies the organization's design, pictures included, so changes on either side stay there. **Use the
+organization's design...** (or **Use the standard design...**) deletes the event's own design and its pictures.
+
+People can claim theirs at `/events/<event>/certificates`, or **Issue all...**
 makes everyone's and tells them. Each certificate has a code and a page at `/certificates/<code>` that anyone can open to see
 that it is real and print it; **Print all...** prints the whole set and **Withdraw...** revokes one.
 
